@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador</title>
+
+    <!-- Tu archivo CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!--Leaflet CSS-->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
+    integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
+    crossorigin=""/> 
+      
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.1.0/dist/leaflet.css"> 
+    <script src="https://code.jquery.com/jquery-3.2.1.js" ></script>
+    
+
+    <!--Leaflet JavaScript-->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
+    integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
+    crossorigin=""></script>
+    <link rel="stylesheet" href="json/Control.MiniMap.css">
+   <!-- Leaflet Locate plugin -->
+<!--    <script src="https://unpkg.com/leaflet.locatecontrol@0.66.2/dist/L.Control.Locate.min.js"></script>
+ -->
+    <script src="https://unpkg.com/togeojson@0.16.0"></script>
+    <script src="json/leaflet.filelayer.js"></script>
+
+    <script src="json/L.Control.Locate.js"></script>
+
+    <script src="json/leaflet.measure.js"></script>
+
+    <script src="json/Control.MiniMap.js"></script>
+    <!-- Leaflet Segmentación -->
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-geometryutil@0.10.2/src/leaflet.geometryutil.min.js"></script>
+
+  
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css">
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster-src.js"></script>
+      
+
+    
+</head>
+<body>
+
+    <nav class="navbar fixed-top navbar-expand-lg "style="
+    background: linear-gradient(to right, rgb(78, 215, 169), rgb(57, 185, 70));
+    color: #000000;
+    border-radius: 5px;
+    border-style: none;
+">
+        <!-- <div class="container">
+            
+        <button type="button" class="navbar-toggler sidemenu-toggler mb-4">
+            <span class="line top"></span>
+            <span class="line middle"></span>
+            <span class="line bottom"></span>
+        </button> -->
+
+        <a class="nav-link text-white" href="https://www.fcien.edu.uy/institucional/estructura-academica/unidades/departamento-de-geografia"><img src="img/logos.png" alt="logo" width="200px" height="75px"></a>
+        <a href="https://www.fcien.edu.uy/institucional/estructura-academica/unidades/departamento-de-geografia" class="navbar-brand" style="text-align: center; color: #583990;" >Departamento de Geografía</a>
+
+       <!--  <button type="button" class="navbar-toggler" data-target="#navbarNav" data-toggle="collapse">
+            <span class="navbar-toggler-icon"></span>
+        </button> -->
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item me-3 me-lg-0">
+                    <a class="nav-link text-white" href="https://www.youtube.com/@LTAAT-FCIEN"><i class="fa-brands fa-youtube" style="color: #583990; font-size: 23px"></i></a>
+                </li>
+
+                <li class="nav-item me-3 me-lg-0">
+                    <a class="nav-link text-white" href="https://www.instagram.com/geoudelar"><i class="fab fa-instagram" style="color: #583990; font-size: 23px"></i></a>
+                </li>
+
+                <li class="nav-item me-3 me-lg-0">
+                    <a class="nav-link text-white" href="#"><i class="far fa-file-pdf" style="color: #583990; font-size: 23px"></i></a>
+                </li>
+
+               
+
+                    <!-- <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <a href="#" class="dropdown-item">Login</a>
+                        <a href="#" class="dropdown-item">Logout</a>
+                        <a href="#" class="dropdown-item">Registro</a>
+                    </div> -->
+                </li>
+            </ul>
+        </div>
+    </div>
+    </nav>
+
+    <!-- SIDEBAR MENU -->
+
+    <!-- <div class="wrapper d-flex ">
+        <div class="sideMenu" style="background-color: #17a2b8;">
+            <div class="sidebar">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link"><i class="material-icons icon">search</i>Buscar</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                     
+                        <a href="#" class="nav-link dropdown-toggle" id="usuarioDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="material-icons icon">layers</i><br>Capas
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="usuarioDropdown">
+                            <a class="dropdown-item" href="#">Rutas</a>
+                        </div>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" id="usuarioDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="material-icons icon">person</i><br>Usuario
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="usuarioDropdown">
+                            <a class="dropdown-item" href="#">Logout</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link"><i class="material-icons icon">dashboard</i>Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link"><i class="material-icons icon">insert_chart</i>Gráficos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link"><i class="material-icons icon">settings</i>Propiedades</a><br>
+                    </li>
+                    <br>
+
+                    <button id="btnSeg" onclick="segmentacion()"><i class="material-icons icon">straighten</i></button>
+                    
+
+                    
+                </ul>  
+            </div>
+        </div>
+    </div>
+ -->
+    
+
+    <!-- Map container -->
+    <div id="map" class="leaflet-container"></div>
+
+<footer class="footer">
+  <span><strong>Colaboradores:</strong></span>
+  <span>Girmar Laucho Arellán</span>
+  <span>• Sebastián Ramos</span>
+  <span>• Yuri Resnichenko</span>
+</footer>
+
+   
+
+    <!-- Bootstrap JS (jQuery and Popper.js are required for Bootstrap) -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js"></script>
+
+    <!-- Font Awesome JS -->
+    <script src="https://kit.fontawesome.com/c83b40881d.js"></script>
+
+ 
+
+    <!-- Tu archivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
