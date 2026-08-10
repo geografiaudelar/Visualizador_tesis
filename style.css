@@ -1,438 +1,346 @@
-@import url('https://fonts.googleapis.com/css2?family=Calistoga&display=swap');
-
-.navbar-brand {
-  font-family: 'Calistoga', cursive;
-  text-align: center;
-  
-}
-#map {
-    height: 100vh; 
-    width: 100%; 
-  }
-
-  .leaflet-container {
-    height: 100%;
-    width: 100%;
-  }
-
-  .icon {
-    width: 70%;
-    height: 120%;
-    margin: 1px;
-      }
-     
-    .leaflet-control-locate{
-       width: 45px;
-       height: 45px;
-       background-color: #81bf7b !important;
-       border: 3px solid hsl(264, 32%, 26%) !important;
-       
-        
-      }
-
- 
-      
-      .leaflet-control-locate a {
-        cursor: pointer;
-        background-color: transparent !important;
-        margin-top: 4px;
-        margin-left: 8px;
-        
-        
-      }
-      
-      .leaflet-control-locate-location-arrow {
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        margin: 7px;
-        background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="black" d="M445 4 29 195c-48 23-32 93 19 93h176v176c0 51 70 67 93 19L508 67c16-38-25-79-63-63z"/></svg>');
-      }
-      
-      .leaflet-control-locate-spinner {
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        margin: 7px;
-        background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="black" d="M304 48a48 48 0 1 1-96 0 48 48 0 0 1 96 0zm-48 368a48 48 0 1 0 0 96 48 48 0 0 0 0-96zm208-208a48 48 0 1 0 0 96 48 48 0 0 0 0-96zM96 256a48 48 0 1 0-96 0 48 48 0 0 0 96 0zm13 99a48 48 0 1 0 0 96 48 48 0 0 0 0-96zm294 0a48 48 0 1 0 0 96 48 48 0 0 0 0-96zM109 61a48 48 0 1 0 0 96 48 48 0 0 0 0-96z"/></svg>');
-        animation: leaflet-control-locate-spin 2s linear infinite;
-      }
-      
-      .leaflet-control-locate.active a .leaflet-control-locate-location-arrow {
-        background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="rgb(32, 116, 182)" d="M445 4 29 195c-48 23-32 93 19 93h176v176c0 51 70 67 93 19L508 67c16-38-25-79-63-63z"/></svg>');
-      }
-      
-      .leaflet-control-locate.following a .leaflet-control-locate-location-arrow {
-        background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="rgb(252, 132, 40)" d="M445 4 29 195c-48 23-32 93 19 93h176v176c0 51 70 67 93 19L508 67c16-38-25-79-63-63z"/></svg>');
-      }
-      
-      .leaflet-touch .leaflet-bar .leaflet-locate-text-active {
-        width: 100%;
-        max-width: 200px;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        overflow: hidden;
-        padding: 0 10px;
-      }
-      
-      .leaflet-locate-icon {
-        padding: 0 5px 0 0;
-        background-color: #81bf7b !important;
-        border: 3px solid hsl(264, 32%, 26%);
-        height: 45px;
-        width: 45px;
-      }
-      .leaflet-control-locate-leaflet-bar-leaflet-control a{
-        width: 85px;
-        height: 75px;
-        background-color: #81bf7b !important;
-       border: 3px solid hsl(264, 32%, 26%);
-       margin-top: 40px;
-        }
-      
-      .leaflet-control-locate-location circle {
-        animation: leaflet-control-locate-throb 4s ease infinite;
-      }
-      
-      @keyframes leaflet-control-locate-throb {
-        0% {
-          stroke-width: 1;
-        }
-      
-        50% {
-          stroke-width: 3;
-          transform: scale(0.8, 0.8);
-        }
-      
-        100% {
-          stroke-width: 1;
-        }
-      }
-      
-      @keyframes leaflet-control-locate-spin {
-        0% {
-          transform: rotate(0deg);
-        }
-      
-        100% {
-          transform: rotate(360deg);
-        }
-      }
-      
-  
-    .leaflet-control-measure {
-      margin-top: 110px; 
-  }
-  .leaflet-left .leaflet-control {
-    margin-top: 40px !important;
+/* =========================================================
+   style.css . Visualizador de tesis e investigaciones
+   Departamento de Geografía . Facultad de Ciencias . UdelaR
+   ========================================================= */
+:root {
+  --bg:         #f5f4f0;
+  --surface:    #ffffff;
+  --border:     #e2e0db;
+  --text:       #1a1916;
+  --muted:      #6b6860;
+  --accent:     #1a1916;
+  --header-h:   72px;
+  --footer-h:   36px;
+  --tesis:      #1d6fa4;
+  --investig:   #3f8f4f;
 }
 
-.leaflet-control-filelayer.leaflet-control-zoom-in.leaflet-bar-part{
-  width: 45px;
-  height: 45px;
-  background-color: #81bf7b !important;
-  border: 3px solid hsl(264, 32%, 26%);
-  }
-  .leaflet-container.leaflet-touch.leaflet-fade-anim.leaflet-grab.leaflet-touch-drag.leaflet-touch-zoom {
-    bottom: 0; /* Set the position to the bottom */
-  }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* .leaflet-touch .leaflet-control-layers-toggle {
-    margin-top: 30px; 
-}
-.leaflet-touch .leaflet-control-layers-toggle {
-  background-color: #81bf7b !important;
-  border: 3px solid hsl(264, 32%, 26%);
-    } */
-
-
-/*SideBar*/
-.wrapper{
-  box-sizing: border-box;
-}   
-
-.sideMenu{
-  box-sizing: border-box;
-  position: fixed;
-  top:0; 
-  bottom: 0;
-  left: 0;
-  width: 100px;
-  margin: 56px auto auto;
-  transition: all ease 0.25s;
-  
-  z-index: 9999;
-  /* background-co    lor: rgb(255, 255, 255); */
-
-}
-.sideMenu .dropdown-menu {
-  position: absolute;
-  padding-left: 0px;
-  left: 100%;
-  top: 100%; 
-  background-color: transparent; 
-  border: none;
-}
-
-.sideMenu .dropdown-menu .dropdown-item {
-  display: block; 
-  width: 50%;
-  padding-left: 0px; 
-  background-color: #17a2b8; 
-  border: none;
-}
-
-
-
-.icon{
-  margin-left: 10px;
-  color: white;
-  font-size: 30px;
-  vertical-align: middle;
-  margin-right: 15px;
-  
-}
-
-.sideMenu{
-  width: 90px;
-}
-
-
-.sidebar a{
-  color: white;
-}
-
-
-section#konten{
-  color: white;
-  width: 100%;
-  min-height: 100vh;
-  background-color: rgb(34, 32, 32);
-}
-.sidebar .nav-item:hover{
-  color: white !important;
-  background-color:#72e3f5
-}
-
-.translate{
-  transform: translateX(200px) !;
-}
-.navbar-brand{
-  color: white;
-  font-weight: bold;
-}
-
-@media(max-width:992px){
-.navbar-toggler{
-  border:none !important;
-}
-  .sidemenu-toggler{
-      outline: none !important;
-      border: none;
-      position: relative;
-      cursor: pointer;
-  }
-  .line{
-      position: absolute;
-      width: 30px !important;
-      height: 3px !important;
-      background-color: white !important;
-      border-radius: 4px;
-      transition:all cubic-bezier(0.075, 0.82, 0.165, 1) 0.25s;
-  }
-  
-  .top{
-      top: 4px;
-  }
-  
-  .top.close{
-      transform: rotate(45deg);
-      background-color: white !important;
-      top:10px; 
-  }
-  
-  .middle{
-      top: 12px;
-  }
-  
-  
-  .bottom{
-      top: 20px;
-  } 
-  
-  .bottom.close , .middle.close{
-      background-color: white !important;
-      transform: rotate(-45deg);
-      top: 10px;
-  }
-  .sideMenu{
-      transform: translateX(-200px);
-  }
-
-  .active{
-      transform:translateX(0px);
-  }
-  
-}
-/* Style for the control container */
-.leaflet-control-measure{
-  background-color: #81bf7b;
-  
- 
-  
- 
-}
-
-/* .leaflet-control-measure.leaflet-bar.leaflet-control{
-  
-  width: 45px;
-  height: 45px;
-  background-color: #17a2b8;
-  border: 3px solid hsl(218, 41%, 40%);
-} 
-*/
-
-
-.leaflet-measure-toggle {
- 
-  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0%20-960%20960%20960" width="24px" fill="%235f6368"><path d="M208-120q-37%200-62.5-25.5T120-208v-548q0-29%2027-40.5t47%208.5l90%2090-54%2054%2028%2028%2054-54%20104%20104-54%2054%2028%2028%2054-54%20104%20104-54%2054%2028%2028%2054-54%2080%2080q20%2020%208.5%2047T756-120H208Zm32-120h332L240-572v332Z"/></svg>');
-  border: 0;
-  background-color: #81bf7b !important;
-  border: 3px solid hsl(264, 32%, 26%) !important;
-  width: 45px !important;
-  height: 45px !important;
-  border-radius: 4px;
-  text-indent: 100%;
-  white-space: nowrap;
+html, body {
+  height: 100%;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
   overflow: hidden;
-  box-shadow: none;
-  border-radius: 4px;
-} 
-
-
-.leaflet-measure-contents {
-  padding: 10px;
-  display: none;
-}
-.leaflet-control-measure h3 {
-  margin: 0;
-  padding-bottom: 5px;
-  width: 80px;
-  height: 30px;
-  font-size: 12px;
-  text-align: center;
-  font-weight: bold;
-  border-bottom: 1px solid #ddd;
-}
-.leaflet-measure-actions {
-  margin: 0;
-  padding: 5px 0 0;
-  text-align: right;
-  list-style: none;
-  list-style-image: none;
-  
-}
-.leaflet-control-measure a.start {
-  display: block;
-  width: auto;
-  padding: 0 5px 0 25px;
-  border: 0;
-  text-align: left;
-  background-image: url('data:image/svg+xml;utf8,<svg t="1599647825038" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="8356" width="16" height="16"><path d="M113.777778 682.666667H0v227.555555c0 62.577778 51.2 113.777778 113.777778 113.777778h227.555555v-113.777778H113.777778v-227.555555zM113.777778 113.777778h227.555555V0H113.777778C51.2 0 0 51.2 0 113.777778v227.555555h113.777778V113.777778z m796.444444-113.777778h-227.555555v113.777778h227.555555v227.555555h113.777778V113.777778c0-62.577778-51.2-113.777778-113.777778-113.777778z m0 910.222222h-227.555555v113.777778h227.555555c62.577778 0 113.777778-51.2 113.777778-113.777778v-227.555555h-113.777778v227.555555zM512 284.444444C386.275556 284.444444 284.444444 386.275556 284.444444 512s101.831111 227.555556 227.555556 227.555556 227.555556-101.831111 227.555556-227.555556-101.831111-227.555556-227.555556-227.555556z m0 341.333334c-62.577778 0-113.777778-51.2-113.777778-113.777778s51.2-113.777778 113.777778-113.777778 113.777778 51.2 113.777778 113.777778-51.2 113.777778-113.777778 113.777778z" p-id="8357"></path></svg>');
-  background-repeat: no-repeat;
-  background-position: 5px 50%;
-  background-size: 14px 14px;
-  background-color: transparent;
-  text-decoration: none;
-}
-.leaflet-control-measure a.start:hover {
-  opacity: .5;
-  background-color: transparent;
-}
-.leaflet-measure-expanded .leaflet-measure-contents {
-display: block;
-}
-.leaflet-measure-map {
-cursor: crosshair !important;
-}
-.leaflet-measure-lable {
-  padding: 1px 7px;
-  background-color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
-  border-radius: 4px;
-  white-space: nowrap;
-  display: inline-block;
-  position: absolute;
-}
-.leaflet-measure-lable .content {
-  width: auto;
-  display: inline-block;
 }
 
-.leaflet-measure-lable .close {
-  width: 15px;
-  height: 15px;
-  position: relative !important;
-  top: 0px !important;
-  left: 5px !important;
-  cursor: pointer;
+/* LOADER */
+#loader {
+  position: fixed; inset: 0; background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; z-index: 9999; transition: opacity .4s;
+}
+#loader.hidden { opacity: 0; pointer-events: none; }
+.loader-spinner {
+  width: 28px; height: 28px;
+  border: 2px solid var(--border); border-top-color: var(--accent);
+  border-radius: 50%; animation: spin .8s linear infinite;
+}
+.loader-text { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* HEADER (sin cambios de fondo, logo y título) */
+header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px; padding: 0 16px;
+  z-index: 1200;
+}
+.header-logo { height: 64px; width: auto; }
+.header-div  { width: 1px; height: 48px; background: var(--border); flex-shrink: 0; }
+.header-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.header-inst  { font-size: 9.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.header-title {
+  font-size: 13px; font-weight: 600; line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.header-spacer { flex: 1; }
+
+/* Pestañas Mapa / Dashboard, junto al título, sin tocar el resto del header */
+.view-toggle {
+  display: flex; gap: 4px; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 8px; padding: 3px; flex-shrink: 0;
+}
+.view-btn {
+  padding: 6px 14px; border-radius: 6px; border: none; background: none;
+  font-size: 11.5px; font-weight: 500; font-family: 'DM Sans', sans-serif;
+  color: var(--muted); cursor: pointer; transition: all .15s;
+}
+.view-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
+.view-btn:not(.active):hover { color: var(--text); }
+
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-left: 12px; }
+.header-action-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 32px; height: 32px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+  text-decoration: none; cursor: pointer; transition: all .15s;
+}
+.header-action-btn:hover {
+  border-color: var(--accent); background: var(--surface);
+  box-shadow: 0 2px 8px rgba(0,0,0,.08); transform: translateY(-1px);
+}
+.header-btn-ig {
+  color: #fff; border: none;
+  background: linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);
+}
+.header-btn-ig:hover { opacity: .85; transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+
+.header-btn-meta {
+  width: auto; border-radius: 16px; padding: 0 12px; gap: 6px;
+  font-size: 11px; font-weight: 600;
+}
+.btn-label { white-space: nowrap; }
+@media (max-width: 640px) {
+  .btn-label { display: none; }
+  .header-btn-meta { padding: 0; width: 32px; border-radius: 50%; }
 }
 
-.leaflet-measure-lable .close .icon {
-  width: 15px;
-  height: 15px;
-  cursor: pointer;
-  top: 2px;
-  position: relative;
-}
+/* CONTENIDO PRINCIPAL, debajo del header y arriba del footer */
+.main { position: fixed; top: var(--header-h); left: 0; right: 0; bottom: var(--footer-h); overflow: hidden; }
 
-.leaflet-control-layers {
-  background-color: #81bf7b !important; /* Color de fondo */
-  border: 3px solid hsl(264, 32%, 26%) !important; /* Color del borde */
-  border-radius: 4px; /* Opcional: Bordes redondeados */
-  padding: 10px; /* Opcional: Espaciado interno */
-  box-shadow: none; /* Opcional: Elimina sombras */
-}
+#view-mapa { position: absolute; inset: 0; }
+#view-mapa.hidden { display: none; }
+#map { position: absolute; inset: 0; }
 
-/* Opcional: Estilo adicional para el contenedor de botones dentro del control de capas */
-.leaflet-control-layers .leaflet-control-layers-base,
-.leaflet-control-layers .leaflet-control-layers-overlays {
-  margin: 0;
-  padding: 0;
-}
+#view-dashboard { position: absolute; inset: 0; overflow-y: auto; padding: 20px; background: var(--bg); }
+#view-dashboard.hidden { display: none; }
 
-/* Opcional: Estilo para los elementos individuales del control de capas */
-.leaflet-control-layers .leaflet-control-layers-selector {
-  background-color: transparent !important;
-  border: none !important;
-}
-
-/* .leaflet-control-zoom-out{
-  visibility: hidden; 
- }
- */
-
- #btnSeg {
-  
-  background-color: #81bf7b;
-  border: 3px solid hsl(218, 41%, 40%);
-}
-
-
+/* FOOTER */
+/* FOOTER */
 .footer {
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  background: linear-gradient(to right, rgb(78, 215, 169), rgb(57, 185, 70));
-  color: #000;
-  text-align: center;
-  padding: 8px 12px;
-  font-size: 14px;
-  box-shadow: 0 -2px 6px rgba(0,0,0,0.15);
-  z-index: 1000;
+  position: fixed; bottom: 0; left: 0; right: 0; height: var(--footer-h);
+  background: var(--surface); border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--muted);
+  z-index: 1200;
+}
+.footer-label { font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--text); }
+
+/* POPUPS */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,.1) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 12px !important;
+}
+.leaflet-popup-content { margin: 12px 14px !important; line-height: 1.7 !important; min-width: 180px; }
+.leaflet-popup-tip { background: var(--surface) !important; }
+
+/* MARCADORES DE PUNTOS */
+.custom-marker { background: transparent; border: none; }
+.custom-marker span {
+  display: block;
+  box-shadow: 0 1px 4px rgba(0,0,0,.35);
+  transition: transform .15s;
+}
+.custom-marker:hover span { transform: scale(1.25); }
+
+/* TOOLTIP DE DEPARTAMENTO (solo al pasar el mouse, no permanente) */
+.depto-tooltip {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.15) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 11px !important;
+  color: var(--text) !important;
+  padding: 5px 9px !important;
+  line-height: 1.4;
 }
 
-/* Para que el mapa no quede tapado */
-#map {
-  height: calc(100vh - 56px - 40px); /* navbar + footer */
+/* Etiqueta permanente con la cantidad por departamento. El ícono exterior
+   queda transparente y sin recorte, la pastilla visible es la interna. */
+.depto-count-label {
+  background: none !important;
+  border: none !important;
+  overflow: visible !important;
+  pointer-events: none;
+}
+.depto-count-inner {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  line-height: 1.3;
+  white-space: nowrap;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 1px 4px rgba(0,0,0,.15);
+}
+.depto-count-pct { font-size: 8px; opacity: .75; }
+.depto-count-label.color-tesis .depto-count-inner { color: var(--tesis); }
+.depto-count-label.color-investigaciones .depto-count-inner { color: var(--investig); }
+
+/* LEYENDA */
+.map-legend {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.1);
+  padding: 10px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px;
+  color: var(--text);
+  line-height: 1.9;
+  max-width: 210px;
+}
+.legend-title {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 4px;
+}
+.legend-row { display: flex; align-items: center; gap: 8px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); flex-shrink: 0; }
+.legend-note { font-size: 10px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
+.legend-row-calor { margin-top: 6px; }
+.legend-heat-bar { width: 34px; height: 9px; border-radius: 4px; flex-shrink: 0; border: 1px solid rgba(0,0,0,.08); }
+.legend-note-calor { margin-top: 2px; margin-bottom: 2px; font-size: 9px; }
+
+/* Zoom (único control de Leaflet visible, abajo a la derecha) */
+.leaflet-control-zoom {
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,.08) !important;
+  overflow: hidden;
+}
+.leaflet-control-zoom a {
+  font-family: 'DM Sans', sans-serif !important;
+  color: var(--muted) !important;
+  background: var(--surface) !important;
+}
+.leaflet-control-zoom a:hover { background: var(--bg) !important; color: var(--text) !important; }
+
+/* Minimapa */
+.leaflet-control-minimap { border-radius: 8px !important; overflow: hidden; border: 1px solid var(--border) !important; }
+
+/* =========================================================
+   Panel de capas y filtros
+   ========================================================= */
+.map-controls {
+  position: absolute; top: 14px; right: 14px; z-index: 900;
+  background: rgba(255,255,255,.97);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  min-width: 232px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.1);
+  backdrop-filter: blur(4px);
+  display: flex; flex-direction: column; gap: 12px;
+  font-family: 'DM Sans', sans-serif;
+}
+.ctrl-title {
+  font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 4px;
+}
+.layer-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.layer-row input[type=checkbox] { display: none; }
+.toggle-track {
+  position: relative; width: 28px; height: 16px; flex-shrink: 0;
+  border-radius: 8px; background: var(--border); cursor: pointer; transition: background .2s;
+}
+.toggle-track::after {
+  content: ''; position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  left: 3px; top: 3px; background: #fff; transition: transform .2s;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25);
+}
+.layer-row input:checked + .toggle-track { background: var(--accent); }
+.layer-row input:checked + .toggle-track::after { transform: translateX(12px); }
+.dot-label { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 500; }
+.ctrl-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.ctrl-dot-line { width: 12px; height: 0; border-top: 2px solid var(--text); flex-shrink: 0; }
+.ctrl-dot-square { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; border: 1.3px solid var(--text); background: transparent; }
+
+.capa-titulo {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11.5px; font-weight: 500; margin-bottom: 6px;
+}
+.segmented {
+  display: flex; border: 1.4px solid var(--text); border-radius: 18px;
+  overflow: hidden;
+}
+.seg-btn {
+  flex: 1; border: none; border-right: 1.4px solid var(--text); background: var(--surface); cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500;
+  color: var(--text); padding: 7px 4px; transition: all .15s; text-align: center;
+}
+.seg-btn:last-child { border-right: none; }
+.seg-btn:hover:not(.active) { background: var(--bg); }
+.seg-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
+.seg-btn-small { font-size: 8px; letter-spacing: -.01em; white-space: nowrap; padding-left: 2px; padding-right: 2px; }
+
+.ctrl-select {
+  width: 100%; padding: 6px 22px 6px 8px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--bg); font-size: 11px; font-family: 'DM Sans', sans-serif;
+  color: var(--text); cursor: pointer; outline: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ctrl-select:focus { border-color: var(--accent); }
+
+.status-map {
+  font-size: 10px; font-family: 'DM Mono', monospace; color: var(--muted);
+  padding-top: 8px; border-top: 1px solid var(--border); line-height: 1.5;
+}
+
+/* FICHA DE POPUP (tesis / investigaciones) */
+.ficha-popup .leaflet-popup-content-wrapper {
+  padding: 0 !important; border-radius: 10px !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.16) !important;
+  overflow: hidden;
+}
+.ficha-popup .leaflet-popup-content { margin: 0 !important; width: 250px !important; }
+.ficha-popup .leaflet-popup-tip { background: var(--surface) !important; }
+
+.popup-ficha { font-family: 'DM Sans', sans-serif; font-size: 12px; }
+.popup-ficha-top { padding: 10px 14px; color: #fff; }
+.popup-ficha-top.tipo-tesis { background: var(--tesis); }
+.popup-ficha-top.tipo-investigacion { background: var(--investig); }
+.popup-ficha-badge {
+  font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  opacity: .85; margin-bottom: 3px;
+}
+.popup-ficha-titulo { font-size: 13px; font-weight: 700; line-height: 1.3; }
+.popup-ficha-body { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 4px; }
+.popup-ficha-row { display: flex; gap: 6px; font-size: 11.5px; }
+.popup-ficha-row .lbl { color: var(--muted); min-width: 84px; flex-shrink: 0; }
+.popup-ficha-row .val { color: var(--text); font-weight: 500; }
+.popup-portada { width: 96px; height: auto; border-radius: 5px; margin-top: 6px; display: block; }
+.popup-ver-link {
+  display: inline-block; margin-top: 8px;
+  font-size: 11px; font-weight: 600; color: var(--tesis); text-decoration: none;
+}
+.popup-ver-link:hover { text-decoration: underline; }
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+.kpi-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px; margin-bottom: 18px;
+}
+.kpi-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px;
+}
+.kpi-label { font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.kpi-value { font-size: 22px; font-weight: 700; color: var(--text); }
+.kpi-small { font-size: 14px; }
+
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.chart-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; min-height: 260px; display: flex; flex-direction: column;
+}
+.chart-card-ancha { grid-column: 1 / -1; }
+.chart-card-title { font-size: 11.5px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.chart-wrap { position: relative; flex: 1; min-height: 220px; }
+
+@media (max-width: 720px) {
+  .chart-row { grid-template-columns: 1fr; }
 }
